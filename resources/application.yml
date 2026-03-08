@@ -1,0 +1,81 @@
+server:
+  servlet:
+    context-path: /
+  port: 9090
+
+spring:
+  web:
+    resources:
+      static-locations:
+        - file:${UPLOAD_PATH:./uploads}/
+        - file:${GENERATED_PATH:./generatedImage}/
+        - classpath:/static/
+  profiles:
+    active: prod
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  application:
+    name: Clothing_Advisor
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai_clothing_assistant?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DATABASE:1}
+      password:
+      timeout: 30000ms
+      lettuce:
+        shutdown-timeout: 100ms
+        pool:
+          max-active: 8
+          max-wait: 60000ms
+          max-idle: 8
+          min-idle: 0
+
+swagger:
+  enable: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  packages-to-scan: com.software.clothing_advisor.controller
+
+weixin:
+  appid: wxf163ae6255c8d203
+  secret: 516633dcbe22e55fa888847b6f6de391
+
+aliyun:
+  accessKeyID:
+
+upload:
+  path: ${UPLOAD_PATH:./uploads}  # 文件上传路径
+
+generated:
+  path: ${GENERATED_PATH:./generatedImage}
+
+tencent:
+  sms:
+    secretKey: xkJdlhPzc6lw4ELGzWqvxmO0PxKUVUZW
+    appId: 1400976733
+    signName: 石家庄佳诚网络
+    templateId: 2364925
+    secretId: AKIDa2YBbqsgGdhcVCicNvGSchaNM9kvxmOn
+
